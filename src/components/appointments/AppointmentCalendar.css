@@ -1,0 +1,162 @@
+.calendar-container {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 2px 16px rgba(44,62,80,0.08);
+  padding: 0;
+  margin: 0;
+}
+
+.fc .fc-toolbar {
+  background: transparent;
+  border: none;
+  margin-bottom: 0;
+}
+
+.fc .fc-button-group .fc-button {
+  border-radius: 16px !important;
+  background: #f4f6fa !important;
+  color: #222 !important;
+  border: none !important;
+  font-weight: 500;
+  margin: 0 2px;
+  box-shadow: none !important;
+  transition: background 0.2s;
+}
+.fc .fc-button-group .fc-button.fc-button-active,
+.fc .fc-button-group .fc-button:focus,
+.fc .fc-button-group .fc-button:hover {
+  background: #2962FF !important;
+  color: #fff !important;
+}
+
+.fc .fc-col-header-cell {
+  background: transparent !important;
+  border: none !important;
+  color: #222;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 8px 0;
+}
+
+.fc .fc-timegrid-slot, .fc .fc-timegrid-axis {
+  border-color: #f0f1f3 !important;
+}
+
+.fc .fc-scrollgrid-section-header, .fc .fc-scrollgrid-section-footer {
+  background: transparent !important;
+}
+
+.fc .fc-timegrid-slot {
+  min-height: 64px !important;
+  height: 64px !important;
+  background: #fafdff !important;
+}
+
+.fc .fc-timegrid-slot-label {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #4a4a4a !important;
+  padding-left: 12px !important;
+}
+
+.fc .fc-timegrid-col {
+  min-width: 140px !important;
+}
+
+.custom-event {
+  font-size: 1.25rem !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12) !important;
+  border: none !important;
+  margin-bottom: 8px !important;
+  color: #fff !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.3 !important;
+}
+
+/* Colores por categoría */
+.cat-cirugia { background: #d32f2f !important; border-left: 8px solid #b71c1c !important; }
+.cat-inyeccion { background: #1976d2 !important; border-left: 8px solid #0d47a1 !important; }
+.cat-consulta { background: #388e3c !important; border-left: 8px solid #1b5e20 !important; }
+.cat-terapia { background: #7b1fa2 !important; border-left: 8px solid #4a148c !important; }
+.cat-laboratorio { background: #0097a7 !important; border-left: 8px solid #006064 !important; }
+.cat-imagenologia { background: #f57c00 !important; border-left: 8px solid #e65100 !important; }
+.cat-dental { background: #d81b60 !important; border-left: 8px solid #880e4f !important; }
+.cat-cancelada { background: #ffb4a2 !important; border-left: 8px solid #e57373 !important; color: #b71c1c !important; }
+.cat-default { background: #546E7A !important; border-left: 8px solid #37474F !important; }
+
+/* Leyenda de colores */
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+  margin-top: 8px;
+  padding: 10px 24px 0 24px;
+}
+.calendar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #f4f6fa;
+  border-radius: 16px;
+  padding: 4px 16px;
+}
+.calendar-legend-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.calendar-legend-dot.cirugia { background: #e53935; border: 2px solid #b71c1c; }
+.calendar-legend-dot.inyeccion { background: #1e88e5; border: 2px solid #0d47a1; }
+.calendar-legend-dot.consulta { background: #43a047; border: 2px solid #1b5e20; }
+.calendar-legend-dot.terapia { background: #8e24aa; border: 2px solid #4a148c; }
+.calendar-legend-dot.laboratorio { background: #00acc1; border: 2px solid #006064; }
+.calendar-legend-dot.imagenologia { background: #fb8c00; border: 2px solid #e65100; }
+.calendar-legend-dot.dental { background: #d81b60; border: 2px solid #880e4f; }
+.calendar-legend-dot.cancelada { background: #ffb4a2; border: 2px solid #e57373; }
+.calendar-legend-dot.default { background: #546E7A; border: 2px solid #37474F; }
+
+.custom-event .fc-event-main {
+  padding: 10px 18px !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.custom-event .fc-event-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 2px !important;
+}
+.custom-event .fc-event-time {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  opacity: 0.98 !important;
+}
+.custom-event .fc-event-tipo {
+  font-size: 0.8rem !important;
+  opacity: 0.95 !important;
+  font-style: italic !important;
+  border: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+.custom-event .fc-event-estado {
+  font-size: 0.7rem !important;
+  opacity: 0.8 !important;
+  align-self: flex-end !important;
+  margin-top: 2px !important;
+  color: #fff !important;
+  background: rgba(0,0,0,0.10) !important;
+  padding: 1px 6px !important;
+  border-radius: 6px !important;
+}
+.custom-event:hover {
+  filter: brightness(0.95) !important;
+} 

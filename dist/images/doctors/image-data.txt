@@ -1,0 +1,2 @@
+Esta imagen debe ser copiada manualmente a la ruta /images/doctors/happy-doctor.jpg
+Para que aparezca correctamente en la landing page. 

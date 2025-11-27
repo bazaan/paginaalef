@@ -1,0 +1,705 @@
+/* Estilos generales del calendario */
+.fc {
+  height: 100%;
+  min-height: 650px;
+  max-height: calc(100vh - 120px);
+  background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(230, 230, 230, 0.5);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.fc:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.09);
+}
+
+/* Estilos de la cabecera */
+.fc .fc-toolbar {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem !important;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(230, 230, 230, 0.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  color: #3a3a3a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  letter-spacing: -0.5px;
+}
+
+/* Estilos de los botones */
+.fc .fc-button {
+  background: linear-gradient(135deg, #4a6baf, #3f5c9e) !important;
+  border: none !important;
+  text-transform: capitalize;
+  padding: 8px 16px !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease;
+  margin: 0 3px !important;
+  color: white !important;
+}
+
+.fc .fc-button:hover {
+  background: linear-gradient(135deg, #5a7ac0, #4a6baf) !important;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18) !important;
+  transform: translateY(-2px);
+}
+
+.fc .fc-button-active {
+  background: linear-gradient(135deg, #3a5d9f, #305090) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(1px);
+}
+
+.fc .fc-today-button {
+  background: linear-gradient(135deg, #38b2ac, #319795) !important;
+}
+
+.fc .fc-today-button:hover {
+  background: linear-gradient(135deg, #319795, #2c7a7b) !important;
+}
+
+/* Estilos de las celdas */
+.fc td, .fc th {
+  border: 1px solid #edf2f7;
+  height: auto;
+}
+
+.fc th {
+  background-color: rgba(249, 250, 251, 0.9);
+  padding: 12px 0 !important;
+  font-weight: 600 !important;
+  color: #4a5568;
+  text-transform: uppercase;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.5px;
+}
+
+.fc .fc-day {
+  transition: all 0.2s ease;
+}
+
+.fc .fc-day:hover {
+  background-color: rgba(237, 242, 247, 0.7) !important;
+}
+
+.fc .fc-day-today {
+  background-color: rgba(74, 107, 175, 0.08) !important;
+  position: relative;
+}
+
+.fc .fc-day-today:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(to right, #4a6baf, #6986c4);
+}
+
+/* Estilos de los eventos - Mejora de tarjetas */
+.fc-event {
+  cursor: pointer !important;
+  padding: 8px 10px !important;
+  margin: 3px 2px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.fc-event:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 5 !important;
+}
+
+.fc-event-title {
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 3px 0 !important;
+}
+
+.fc-event-time {
+  font-size: 0.82rem !important;
+  font-weight: bold !important;
+  opacity: 0.8 !important;
+}
+
+/* Estilos para la vista de tiempo */
+.fc-view-harness {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  height: calc(100% - 60px);
+}
+
+.fc-timegrid-slot {
+  height: 45px !important;
+  transition: background-color 0.3s ease;
+}
+
+.fc-timegrid-slot:hover {
+  background-color: rgba(237, 242, 247, 0.5);
+}
+
+.fc-timegrid-slot-label {
+  font-size: 0.9rem !important;
+  color: #4a5568 !important;
+  font-weight: 500 !important;
+}
+
+.fc-timegrid-now-indicator-line {
+  border-color: #e53e3e !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+  z-index: 5 !important;
+}
+
+.fc-timegrid-now-indicator-arrow {
+  border-color: #e53e3e !important;
+  border-width: 5px !important;
+  filter: drop-shadow(0 2px 4px rgba(229, 62, 62, 0.3)) !important;
+}
+
+/* Estilos específicos para cada tipo de vista */
+.fc-dayGridMonth-view .fc-daygrid-day-number {
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+  color: #2d3748 !important;
+  padding: 12px !important;
+}
+
+.fc-timeGridWeek-view .fc-col-header-cell-cushion,
+.fc-timeGridDay-view .fc-col-header-cell-cushion {
+  padding: 12px 6px !important;
+  font-weight: 600 !important;
+}
+
+/* Estilos para los diferentes estados de citas con colores semánticos */
+.fc-event.status-confirmed {
+  background-color: #edf7ed !important;
+  border-left: 5px solid #48bb78 !important;
+  color: #1c4532 !important;
+}
+
+.fc-event.status-confirmed .fc-event-time {
+  color: #2f855a !important;
+}
+
+.fc-event.status-pending {
+  background-color: #fffbeb !important;
+  border-left: 5px solid #ed8936 !important;
+  color: #7b341e !important;
+}
+
+.fc-event.status-pending .fc-event-time {
+  color: #c05621 !important;
+}
+
+.fc-event.status-cancelled {
+  background-color: #fef2f2 !important;
+  border-left: 5px solid #e53e3e !important;
+  text-decoration: line-through !important;
+  opacity: 0.9 !important;
+  color: #742a2a !important;
+}
+
+.fc-event.status-cancelled .fc-event-time {
+  color: #c53030 !important;
+}
+
+/* Animación del indicador de carga */
+.fc-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  .fc .fc-toolbar {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    padding: 0.5rem;
+  }
+  
+  .fc .fc-toolbar-title {
+    font-size: 1.2rem !important;
+    margin-bottom: 8px;
+  }
+  
+  .fc {
+    min-height: 500px;
+    padding: 0.75rem;
+  }
+  
+  .fc-timegrid-slot {
+    height: 40px !important;
+  }
+  
+  .fc-daygrid-day {
+    min-height: 80px;
+  }
+}
+
+/* Nuevos estilos para mejorar la experiencia de usuario */
+.fc-day-header {
+  font-size: 0.9rem !important;
+  height: 40px !important;
+  vertical-align: middle !important;
+}
+
+.fc-day-number {
+  font-size: 1.1rem !important;
+}
+
+/* Estilo para la hora actual */
+.fc-timegrid-now-indicator-container {
+  opacity: 1 !important;
+}
+
+/* Mejora visual para eventos */
+.fc-event::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* Mejor visibilidad del texto dentro de eventos */
+.fc-event-title,
+.fc-event-time {
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mostrar descripción de tratamiento en eventos */
+.fc-event-description {
+  font-size: 0.85rem !important;
+  opacity: 0.9 !important;
+  margin-top: 2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-style: italic !important;
+}
+
+/* Estilos adicionales para vista de mes (eventos más compactos) */
+.fc-dayGridMonth-view .fc-event {
+  padding: 4px 6px !important;
+  margin: 1px !important;
+  border-radius: 6px !important;
+  /* No definir colores aquí para permitir que se apliquen los colores dinámicos */
+}
+
+.fc-dayGridMonth-view .fc-event-title {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+}
+
+/* Reduzco el tamaño para vista de mes */
+.fc-daygrid-day {
+  height: 100px !important;
+}
+
+.fc-col-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: white;
+}
+
+/* Sticky header para ambas vistas */
+.fc .fc-col-header, 
+.fc .fc-timegrid-axis,
+.fc .fc-timegrid-slots tr:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: white;
+}
+
+/* Navegación flotante siempre visible */
+.fc-header-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: white;
+}
+
+/* Asegúrate de que el contenedor principal sea scrollable */
+.fc-scroller {
+  overflow: auto !important;
+}
+
+/* Estilos específicos para las vistas de tiempo (semana y día) */
+.fc-timeGridWeek-view .fc-event,
+.fc-timeGridDay-view .fc-event {
+  margin: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  border-left-width: 4px !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 4px 8px !important;
+  overflow: hidden !important;
+  /* No definir colores aquí para permitir que se apliquen los colores dinámicos */
+}
+
+.fc-timeGridWeek-view .fc-event:hover,
+.fc-timeGridDay-view .fc-event:hover {
+  transform: translateX(2px) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Ajustes para los slots de tiempo */
+.fc-timegrid-slot {
+  height: 40px !important;
+  border-color: rgba(237, 242, 247, 0.7) !important;
+}
+
+.fc-timegrid-slot-lane {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Ajuste para el ancho de las columnas */
+.fc-timegrid-col {
+  min-width: 120px !important;
+}
+
+/* Contenedor de eventos en vista de tiempo */
+.fc-timegrid-event-harness {
+  margin: 0 1px !important;
+}
+
+/* Mejoras para la visualización de horas */
+.fc-timegrid-slot-label {
+  font-weight: 600 !important;
+  color: #4a5568 !important;
+}
+
+.fc-timegrid-axis {
+  padding-right: 8px !important;
+  background-color: rgba(249, 250, 251, 0.9) !important;
+}
+
+/* Mejoras visuales para la línea de tiempo actual */
+.fc-timegrid-now-indicator-line {
+  border-color: #e53e3e !important;
+  border-width: 2px !important;
+  z-index: 10 !important;
+}
+
+.fc-timegrid-now-indicator-arrow {
+  border-color: #e53e3e !important;
+  margin-top: -5px !important;
+}
+
+/* Estilos para eventos con la misma hora/duración */
+.fc-timegrid-col-events {
+  margin: 0 2px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.fc-event-main {
+  padding: 2px !important;
+}
+
+/* Estilos específicos por cada estado en vistas de tiempo */
+.fc-timeGridWeek-view .fc-event.status-confirmed,
+.fc-timeGridDay-view .fc-event.status-confirmed {
+  /* No definir background-color aquí para permitir que los colores dinámicos funcionen */
+}
+
+.fc-timeGridWeek-view .fc-event.status-pending,
+.fc-timeGridDay-view .fc-event.status-pending {
+  /* No definir background-color aquí para permitir que los colores dinámicos funcionen */
+}
+
+.fc-timeGridWeek-view .fc-event.status-cancelled,
+.fc-timeGridDay-view .fc-event.status-cancelled {
+  text-decoration: line-through !important;
+  opacity: 0.8 !important;
+}
+
+/* Estilo para la descripción del tratamiento */
+.fc-event-description {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  font-style: italic;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ajuste para vista mensual */
+.fc-dayGridMonth-view .fc-event-description {
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* Ajuste para vista semanal/diaria */
+.fc-timeGridWeek-view .fc-event-description,
+.fc-timeGridDay-view .fc-event-description {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2px;
+  margin-top: 4px;
+}
+
+/* Mejora para eventos cortos */
+.fc-timegrid-event.fc-event-short .fc-event-description {
+  display: none;
+}
+
+.fc-timegrid-event.fc-event-short .fc-event-title {
+  font-size: 0.8rem;
+}
+
+/* Mejorar la legibilidad para eventos con fondos claros */
+.fc-event-description {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Ajuste responsive para dispositivos móviles */
+@media (max-width: 768px) {
+  .fc-event-description {
+    font-size: 0.7rem;
+  }
+  
+  .fc-timeGridWeek-view .fc-event-title,
+  .fc-timeGridDay-view .fc-event-title {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Estilos para el tooltip personalizado */
+.calendar-tooltip {
+  position: absolute;
+  display: none;
+  top: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  min-width: 180px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.calendar-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(0, 0, 0, 0.8);
+}
+
+.calendar-tooltip .status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.fc-event:hover .calendar-tooltip {
+  display: block;
+  opacity: 1;
+  transform: translateX(-50%) translateY(5px);
+}
+
+/* Estilos modernos adicionales para el calendario completo */
+.fc-day-today .fc-daygrid-day-number {
+  background-color: #4a6baf;
+  color: white !important;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5px;
+  box-shadow: 0 2px 5px rgba(74, 107, 175, 0.4);
+}
+
+.fc-day-today .fc-daygrid-day-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.fc-day-today .fc-daygrid-day-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(74, 107, 175, 0.15) 0%, rgba(74, 107, 175, 0.05) 100%);
+  pointer-events: none;
+}
+
+/* Marcar fines de semana con color de fondo especial */
+.fc-day-sat, .fc-day-sun {
+  background-color: rgba(249, 250, 251, 0.5) !important;
+}
+
+/* Estilos para el tiempo actual */
+.fc-timegrid-now-indicator-container {
+  position: relative;
+}
+
+.fc-timegrid-now-indicator-line {
+  border-color: #e53e3e !important;
+  border-width: 2px !important;
+  z-index: 10 !important;
+  position: relative;
+}
+
+.fc-timegrid-now-indicator-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, rgba(229, 62, 62, 0.3), transparent);
+}
+
+/* Mejorar la apariencia de los encabezados */
+.fc-col-header-cell {
+  background: linear-gradient(to bottom, #f8f9fa, #f1f3f5) !important;
+  border-bottom: 1px solid #e9ecef !important;
+}
+
+.fc-col-header-cell-cushion {
+  padding: 12px 0 !important;
+  font-weight: 600 !important;
+  color: #495057 !important;
+  text-decoration: none !important;
+}
+
+/* Scrollbar personalizado para el calendario */
+.fc-scroller::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.fc-scroller::-webkit-scrollbar-track {
+  background: #f1f3f5;
+  border-radius: 8px;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb {
+  background-color: #adb5bd;
+  border-radius: 8px;
+  border: 2px solid #f1f3f5;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb:hover {
+  background-color: #868e96;
+}
+
+/* Estilos adicionales para las vistas de tiempo */
+.time-grid-event {
+  padding: 5px !important;
+  border-radius: 6px !important;
+  border-left-width: 4px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.time-grid-event .fc-event-time {
+  font-size: 0.9rem !important;
+  font-weight: bold !important;
+  margin-bottom: 2px !important;
+}
+
+.time-grid-event .fc-event-title {
+  font-size: 0.95rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Ajuste para la vista de semana */
+.fc-timeGridWeek-view .fc-timegrid-event-harness {
+  margin: 0 2px !important;
+}
+
+/* Destacar evento al pasar el mouse */
+.fc-timegrid-event:hover {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  z-index: 10 !important;
+}
+
+/* Mejorar visualización de slots de tiempo */
+.fc-timegrid-slots td {
+  height: 45px !important;
+}
+
+/* Añadir líneas de guía para horas */
+.fc-timegrid-slot-lane {
+  position: relative;
+}
+
+.fc-timegrid-slot-lane::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: rgba(230, 230, 230, 0.5);
+} 
